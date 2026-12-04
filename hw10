@@ -1,0 +1,170 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+class Animal {
+protected:
+    string name;
+    string gender;
+    int age;
+    double weight;
+
+public:
+         void Input() {
+        cout << "name: ";
+        cin >> name;
+
+        cout << "pol: ";
+        cin >> gender;
+
+        cout << "years: ";
+        cin >> age;
+
+        cout << "weight: ";
+        cin >> weight;
+    }
+
+    virtual void Print() {
+        cout << "name: " << name << endl;
+        cout << "pol: " << gender << endl;
+        cout << "years: " << age << endl;
+        cout << "weight: " << weight << " кг" << endl;
+    }
+
+    virtual void Eat() {
+        cout << name << " eat " << endl;
+    }
+
+    ~Animal() {}
+};
+
+
+class Elephant : public Animal {
+private:
+    double trunkLength;
+
+public:
+    void Input() override {
+        Animal::Input();
+        cout << "lenght : ";
+        cin >> trunkLength;
+    }
+
+    void Print() override {
+        Animal::Print();
+        cout << "lenght: " << trunkLength << " м" << endl;
+    }
+
+    void Eat() override {
+        cout << name << " eat gross" << endl;
+    }
+};
+
+
+class Peacock : public Animal {
+private:
+    double height;
+
+public:
+    void Input() override {
+        Animal::Input();
+        cout << "height: ";
+        cin >> height;
+    }
+
+    void Print() override {
+        Animal::Print();
+        cout << "height : " << height << " м" << endl;
+    }
+
+    void Eat() override {
+        cout << name << " eat zerno" << endl;
+    }
+};
+
+
+class Parrot : public Animal {
+private:
+    string color;
+    bool canTalk;
+
+public:
+    void Input() override {
+        Animal::Input();
+
+        cout << "color: ";
+        cin >> color;
+
+        cout << "says (1 - yes, 0 - no): ";
+        cin >> canTalk;
+    }
+
+    void Print() override {
+        Animal::Print();
+        cout << "color: " << color << endl;
+        cout << "says: "
+             << (canTalk ? "yes" : "no") << endl;
+    }
+
+    void Eat() override {
+        cout << name << " eat zerno" << endl;
+    }
+};
+
+
+class Crocodile : public Animal {
+private:
+    double length;
+    string waterType;
+
+public:
+    void Input() override {
+        Animal::Input();
+
+        cout << "height: ";
+        cin >> length;
+
+        cout << "tim: ";
+        cin >> waterType;
+    }
+
+    void Print() override {
+        Animal::Print();
+        cout << "height: " << length << " м" << endl;
+        cout << "eat: " << waterType << endl;
+    }
+
+    void Eat() override {
+        cout << name << " eat fish and meat" << endl;
+    }
+};
+
+int main() {
+
+    Elephant elephant;
+    Peacock peacock;
+    Parrot parrot;
+    Crocodile crocodile;
+
+    Animal* animals[4] = {
+        &elephant,
+        &peacock,
+        &parrot,
+        &crocodile
+    };
+
+    for (int i = 0; i < 4; i++) {
+        cout << "\n data animal " << i + 1 << endl;
+        animals[i]->Input();
+    }
+
+    for (int i = 0; i < 4; i++) {
+        cout << "\n animal" << endl;
+        animals[i]->Print();
+        animals[i]->Eat();
+    }
+
+    return 0;
+}
